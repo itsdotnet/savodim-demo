@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz">
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Savodim</title>
+  <script>
+    const isAdmin = /^\/admin(\/|$)/.test(location.pathname.slice(13))
+    fetch(isAdmin ? '/savodim-demo/admin/' : '/savodim-demo/')
+      .then((answer) => answer.text())
+      .then((html) => {
+        document.open()
+        document.write(html)
+        document.close()
+      })
+  </script>
+</html>
