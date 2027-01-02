@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="uz">
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Savodim</title>
+  <script>
+    const { pathname, search, hash } = location
+    const old = /^\/savodim-demo(\/+|$)/
+    if (old.test(pathname)) {
+      location.replace(pathname.replace(old, '/') + search + hash)
+    } else {
+      fetch('/')
+        .then((answer) => answer.text())
+        .then((html) => {
+          document.open()
+          document.write(html)
+          document.close()
+        })
+    }
+  </script>
+</html>
